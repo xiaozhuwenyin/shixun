@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>物联网工程技术实训报告生成器</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+        body {
+            background-color: #f5f7fa;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #34495e;
+        }
+        input, textarea, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        .btn-group {
+            text-align: center;
+            margin-top: 30px;
+        }
+        button {
+            padding: 12px 30px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 0 10px;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        #reportOutput {
+            margin-top: 40px;
+            padding: 20px;
+            background-color: #fdfdfd;
+            border: 1px solid #eee;
+            border-radius: 4px;
+            white-space: pre-wrap;
+            line-height: 1.8;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>物联网工程技术实训报告生成器</h1>
+        
+        <div class="form-group">
+            <label for="studentName">姓名</label>
+            <input type="text" id="studentName" placeholder="请输入姓名">
+        </div>
+        <div class="form-group">
+            <label for="studentId">学号</label>
+            <input type="text" id="studentId" placeholder="请输入学号">
+        </div>
+        <div class="form-group">
+            <label for="className">班级</label>
+            <input type="text" id="className" placeholder="请输入班级">
+        </div>
+        <div class="form-group">
+            <label for="trainingName">实训名称</label>
+            <input type="text" id="trainingName" placeholder="例如：物联网感知层设备安装与调试实训">
+        </div>
+        <div class="form-group">
+            <label for="trainingTime">实训时间</label>
+            <input type="text" id="trainingTime" placeholder="例如：2026年3月1日-2026年3月15日">
+        </div>
+        <div class="form-group">
+            <label for="trainingLocation">实训地点</label>
+            <input type="text" id="trainingLocation" placeholder="例如：物联网综合实验室A302">
+        </div>
+        <div class="form-group">
+            <label for="trainingContent">实训内容与过程</label>
+            <textarea id="trainingContent" placeholder="请描述实训的主要内容、操作步骤和完成情况..."></textarea>
+        </div>
+        <div class="form-group">
+            <label for="trainingHarvest">实训收获与体会</label>
+            <textarea id="trainingHarvest" placeholder="请描述通过本次实训学到的知识、技能和心得体会..."></textarea>
+        </div>
+        <div class="form-group">
+            <label for="teacherName">指导教师</label>
+            <input type="text" id="teacherName" placeholder="请输入指导教师姓名">
+        </div>
+
+        <div class="btn-group">
+            <button onclick="generateReport()">生成报告</button>
+            <button onclick="copyReport()">复制报告</button>
+            <button onclick="clearForm()">清空表单</button>
+        </div>
+
+        <div id="reportOutput"></div>
+    </div>
+
+    <script>
+        function generateReport() {
+            const name = document.getElementById('studentName').value || '____';
+            const id = document.getElementById('studentId').value || '____';
+            const className = document.getElementById('className').value || '____';
+            const trainingName = document.getElementById('trainingName').value || '物联网工程技术实训';
+            const trainingTime = document.getElementById('trainingTime').value || '____';
+            const trainingLocation = document.getElementById('trainingLocation').value || '____';
+            const content = document.getElementById('trainingContent').value || '____';
+            const harvest = document.getElementById('trainingHarvest').value || '____';
+            const teacher = document.getElementById('teacherName').value || '____';
+
+            const report = `
+物联网工程技术实训报告
+
+一、基本信息
+姓名：${name}
+学号：${id}
+班级：${className}
+实训名称：${trainingName}
+实训时间：${trainingTime}
+实训地点：${trainingLocation}
+指导教师：${teacher}
+
+二、实训内容与过程
+${content}
+
+三、实训收获与体会
+${harvest}
+
+四、总结
+通过本次物联网工程技术实训，我不仅巩固了专业理论知识，还提升了实际操作能力，为今后从事相关工作打下了坚实基础。
+
+报告人：${name}
+日期：${new Date().toLocaleDateString()}
+            `;
+
+            const output = document.getElementById('reportOutput');
+            output.textContent = report.trim();
+            output.style.display = 'block';
+        }
+
+        function copyReport() {
+            const output = document.getElementById('reportOutput');
+            if (output.textContent) {
+                navigator.clipboard.writeText(output.textContent).then(() => {
+                    alert('报告已复制到剪贴板！');
+                }).catch(err => {
+                    console.error('复制失败:', err);
+                });
+            } else {
+                alert('请先生成报告！');
+            }
+        }
+
+        function clearForm() {
+            document.querySelectorAll('input, textarea').forEach(el => el.value = '');
+            document.getElementById('reportOutput').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
